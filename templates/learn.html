@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h1>{{ _('Learn Hygiene') }}</h1>
+  <div id="carousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      {% for i in range(1,13) %}
+      <div class="carousel-item {% if loop.first %}active{% endif %}">
+        <img src="{{ url_for('static', filename='img/learn/' ~ g.current_lang ~ '/' ~ i ~ '.jpg') }}" 
+             class="d-block w-100" alt="{{ _('Step') }} {{ i }}"
+             onerror="this.src='{{ url_for('static', filename='img/learn/en/' ~ i ~ '.jpg') }}'">
+      </div>
+      {% endfor %}
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+</div>
+{% endblock %}

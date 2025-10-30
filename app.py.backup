@@ -1,0 +1,107 @@
+from flask import Flask, render_template, request, flash, redirect, url_for, session, jsonify, g
+from flask_sqlalchemy import SQLAlchemy
+from flask_migrate import Migrate
+from flask_wtf import FlaskForm
+from wtforms import StringField, TextAreaField, SubmitField
+from wtforms.validators import DataRequired
+from flask_babel import Babel, _
+from datetime import datetime
+import os
+
+# CREATE FLASK APP
+app = Flask(__name__)
+app.config['SECRET_KEY'] = 'dev-secret-key-change-in-prod'
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///hygiene.db'
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+app.config['BABEL_DEFAULT_LOCALE'] = 'en'
+app.config['BABEL_DEFAULT_TIMEZONE'] = 'UTC'
+app.config['LANGUAGES'] = ['en', 'fr', 'rw', 'sw']
+
+# INITIALIZE EXTENSIONS
+db = SQLAlchemy(app)
+migrate = Migrate(app, db)
+babel = Babel(app)
+
+# CONTEXT PROCESSOR — AFTER app and babel
+@app.context_processor
+def inject_now():
+    return {'now': datetime.utcnow}
+
+# LOCALE SELECTOR — MUST BE AFTER babel = Babel(app)
+@babel.localeselector
+def get_locale():
+    return session.get('lang', request.accept_languages.best_match(app.config['LANGUAGES']))
+
+@app.before_request
+def before_request():
+    g.current_lang = session.get('lang', 'en')
+
+# MODELS
+class Tip(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    author = db.Column(db.String(100), nullable=False)
+    text = db.Column(db.Text, nullable=False)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+class Event(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String(200), nullable=False)
+    description = db.Column(db.Text, nullable=False)
+    date_time = db.Column(db.DateTime, nullable=False)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+class WaterPoint(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(100), nullable=False)
+    latitude = db.Column(db.Float, nullable=False)
+    longitude = db.Column(db.Float, nullable=False)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+class Video(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    title_en = db.Column(db.String(200), nullable=False)
+    title_fr = db.Column(db.String(200), nullable=False, default='')
+    title_rw = db.Column(db.String(200), nullable=False, default='')
+    title_sw = db.Column(db.String(200), nullable=False, default='')
+    url = db.Column(db.String(500), nullable=False)
+    upload_date = db.Column(db.DateTime, default=datetime.utcnow)
+
+# FORMS
+    return render_template('videos.html', videos=video_list)
+
+# ADMIN LOGIN (DEV ONLY)
+@app.route('/login_as_admin')
+def login_as_admin():
+    session['user_role'] = 'admin'
+    flash(_('Logged in as admin'), 'success')
+    return redirect(url_for('home'))
+
+if __name__ == '__main__':
+    with app.app_context():
+        db.create_all()
+    app.run(debug=True)
+
+@app.route('/submit_tip', methods=['GET', 'POST'])
+def submit_tip():
+    form = TipForm()
+    if form.validate_on_submit():
+        tip = Tip(
+            author=form.author.data,
+            text=form.text.data,
+            location=form.location.data or None,
+            sector=form.sector.data or None
+        )
+        db.session.add(tip)
+        db.session.commit()
+        flash(_('Thank you! Your tip has been submitted.'), 'success')
+        return redirect(url_for('home'))
+    return render_template('submit_tip.html', form=form)
+
+
+class TipForm(FlaskForm):
+    author = StringField(_('Your Name'), validators=[DataRequired()])
+    text = TextAreaField(_('Your Hygiene Tip'), validators=[DataRequired()])
+    location = StringField(_('Location (Optional)'))
+    sector = StringField(_('Sector (Optional)'))
+    submit = SubmitField(_('Submit Tip'))
+

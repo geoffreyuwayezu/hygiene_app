@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1>{{ _('Educational Videos') }}</h1>
+    {% if videos %}
+    <div class="row">
+        {% for video in videos %}
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="ratio ratio-16x9">
+                    <iframe src="{{ video.url }}" allowfullscreen></iframe>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">{{ video.title }}</h5>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p>{{ _('No videos available yet.') }}</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- HERO -->
+<div class="hero text-center">
+  <div class="container">
+    <h1 class="display-5 fw-bold">{{ _('Welcome to SFH Rwanda WASH App') }}</h1>
+    <p class="lead">{{ _('Learn hygiene, submit tips, find clean water — in your language') }}</p>
+  </div>
+</div>
+
+<div class="container py-5">
+
+  <!-- ACTION CARDS -->
+  <div class="row g-4 mb-5">
+    <div class="col-md-4">
+      <div class="card h-100 text-center p-4">
+        <i class="fas fa-book fa-3x text-primary mb-3"></i>
+        <h3>{{ _('Learn') }}</h3>
+        <p>{{ _('Hand washing, safe water, sanitation') }}</p>
+        <a href="{{ url_for('learn') }}" class="btn btn-outline-primary">{{ _('Learn Now') }}</a>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 text-center p-4">
+        <i class="fas fa-lightbulb fa-3x text-success mb-3"></i>
+        <h3>{{ _('Submit Tip') }}</h3>
+        <p>{{ _('Share your hygiene knowledge') }}</p>
+        <a href="{{ url_for('submit_tip') }}" class="btn btn-outline-success">{{ _('Submit') }}</a>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 text-center p-4">
+        <i class="fas fa-map-marked-alt fa-3x text-info mb-3"></i>
+        <h3>{{ _('Water Points') }}</h3>
+        <p>{{ _('Find clean water near you') }}</p>
+        <a href="{{ url_for('map_page') }}" class="btn btn-outline-info">{{ _('View Map') }}</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- RECENT TIPS -->
+  <div class="row">
+    <div class="col-12">
+      <h2 class="mb-4"><i class="fas fa-comments"></i> {{ _('Recent Community Tips') }}</h2>
+      {% if tips %}
+        {% for tip in tips %}
+        <div class="card tip-card mb-3">
+          <div class="card-body">
+            <p class="card-text mb-2"><strong>{{ tip.text }}</strong></p>
+            <p class="text-muted small mb-0">
+              — {{ tip.author }}
+              {% if tip.location %} ({{ tip.location }}){% endif %}
+              <br><small>{{ tip.created_at.strftime('%b %d, %Y') }}</small>
+            </p>
+          </div>
+        </div>
+        {% endfor %}
+      {% else %}
+        <p class="text-muted text-center py-4">{{ _('No tips yet. Be the first to share!') }}</p>
+      {% endif %}
+    </div>
+  </div>
+
+</div>
+{% endblock %}

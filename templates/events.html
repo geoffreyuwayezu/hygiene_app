@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1>{{ _('Upcoming Events') }}</h1>
+    {% if events %}
+    <div class="row">
+        {% for ev in events %}
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">{{ ev.title }}</h5>
+                    <p class="card-text">{{ ev.description }}</p>
+                    <p class="text-muted small">
+                        {{ ev.date_time.strftime('%Y-%m-%d %H:%M') }}
+                        {% if ev.location %} | {{ ev.location }}{% endif %}
+                    </p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p>{{ _('No upcoming events.') }}</p>
+    {% endif %}
+</div>
+{% endblock %}

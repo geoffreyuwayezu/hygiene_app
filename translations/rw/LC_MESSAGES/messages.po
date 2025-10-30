@@ -1,0 +1,27 @@
+msgid ""
+msgstr ""
+"Language: rw\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Learn WASH Basics"
+msgstr "Witoze iby’ingenzi bya WASH"
+
+msgid "Hand Washing"
+msgstr "Kwiyuhagira intoki"
+
+msgid "Wash hands with soap for 20 seconds. Reduces diarrhea by 40%!"
+msgstr "Iyuhagire intoki n’isabune mu gihe cy’amasegonda 20. Bigabanya indwara y’impiswi ku kigero cya 40%%!"
+
+msgid "Safe Water"
+msgstr "Amazi meza"
+
+msgid "Boil water or use chlorine tablets. Store in clean containers."
+msgstr "Teka amazi cyangwa ukoreshe ibinini bya klorine. Biteke mu mifuka ihumanye."
+
+msgid "Sanitation"
+msgstr "Isuku"
+
+msgid "Use latrines. Wash hands after toilet use."
+msgstr "Koresha ubwiherero. Iyuhagire intoki nyuma yo gukoresha ubwiherero."

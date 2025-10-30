@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h1>{{ _('Water Points Map') }}</h1>
+  <div id="map" style="height: 500px;"></div>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script>
+  var map = L.map('map').setView([-1.94, 29.87], 8);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+  L.marker([-1.94, 29.87]).addTo(map).bindPopup('{{ _('Water Point') }}');
+</script>
+{% endblock %}
